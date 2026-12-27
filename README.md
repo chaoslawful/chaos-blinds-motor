@@ -82,9 +82,9 @@ The reference layout in the slicing software is as follows:
 
 ## Configuration and Usage
 
-1. **Network Configuration**: After the first power-up, wait for 5 seconds. Search for the hotspot named `ESP-xxxxxx` on your phone and connect to it. The wireless and MQTT configuration interface will automatically pop up. Fill in the wireless SSID and password, MQTT service address, port, login username, and password, and then save and close. At this point, the blinds motor will automatically connect to your wireless hotspot and the corresponding HomeAssistant (HA) service.
+1. **Network and Home Assistant Setup**: Configure and flash the firmware following the [ESPHome instructions](esphome/README.md). Once the device joins Wi-Fi, add the [ESPHome integration](https://www.home-assistant.io/integrations/esphome/) in Home Assistant (HA). If it is not discovered automatically, enter the device's hostname or IP address manually and provide the configured API encryption key when prompted. This firmware uses the native ESPHome API, not MQTT.
 
-   * The MQTT-related parameters depend on your HA service configuration. Please search online for how to configure the HA service in the local network and allow external devices to access the HA service through MQTT.
+   * If the device cannot connect to its configured Wi-Fi, connect to the fallback access point `Blinds-Motor Fallback` using the password configured in `secrets.yaml`, then use the captive portal to correct the Wi-Fi settings.
 
 2. **Travel Calibration**: The left and right buttons on the remote control can forcibly control the motor movement. Normally, the left button raises and the right button lowers the blinds. Press the `OK` button to stop the motor. If the movement direction is reversed, sequentially press the `0` and `#` buttons on the remote control to set the motor to reverse movement. Control the motor to move the blinds to the fully open position. Press the `0` and `1` buttons sequentially to save the fully open position. Then move the blinds to the fully closed position. Press the `0` and `3` buttons sequentially to save the fully closed position. The travel calibration is now complete. If necessary, press the `0` and `2` buttons sequentially to clear the calibrated travel and reset the current motor position to the initial position.
 
